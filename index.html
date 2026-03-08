@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Dia das Mulheres, Sarah! 🌹</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --rose:       #c9184a;
+      --blush:      #ff85a1;
+      --soft:       #fce4ec;
+      --cream:      #fff8f0;
+      --gold:       #e8b4b8;
+      --deep:       #7b2d3e;
+      --text:       #4a1228;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    #cursor {
+      position: fixed; top: 0; left: 0;
+      width: 20px; height: 20px;
+      background: var(--rose);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, background 0.3s;
+      mix-blend-mode: multiply;
+    }
+    #cursor-trail {
+      position: fixed; top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--blush);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: all 0.18s ease;
+      opacity: 0.6;
+    }
+
+    /* ── Canvas Particles ── */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 80px;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #ffd6e0 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, #ffb3c6 0%, transparent 60%),
+        linear-gradient(160deg, #fff0f3 0%, #fce4ec 50%, #fff8f0 100%);
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 25%, rgba(201,24,74,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(255,133,161,0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ── Decorative Ribbon ── */
+    .ribbon {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--deep), var(--rose), var(--blush), var(--rose), var(--deep));
+    }
+
+    /* ── Date Badge ── */
+    .date-badge {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      border: 1px solid var(--gold);
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      animation: fadeSlideDown 1s ease both;
+    }
+
+    /* ── Emoji Cluster ── */
+    .emoji-cluster {
+      font-size: 3.5rem;
+      line-height: 1;
+      margin-bottom: 16px;
+      animation: fadeSlideDown 1s 0.1s ease both;
+      filter: drop-shadow(0 4px 12px rgba(201,24,74,0.2));
+    }
+
+    /* ── Main Title ── */
+    .title-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--deep);
+      margin-bottom: 6px;
+      opacity: 0.75;
+      animation: fadeSlideDown 1s 0.2s ease both;
+    }
+
+    h1.main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4.5rem);
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1.1;
+      margin-bottom: 4px;
+      animation: fadeSlideDown 1s 0.3s ease both;
+      text-shadow: 0 2px 20px rgba(201,24,74,0.15);
+    }
+
+    .name-script {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      color: var(--deep);
+      line-height: 1.2;
+      margin-bottom: 32px;
+      animation: fadeSlideDown 1s 0.4s ease both;
+      text-shadow: 0 2px 15px rgba(123,45,62,0.12);
+    }
+
+    /* ── Divider ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 auto 36px;
+      width: fit-content;
+      animation: fadeSlideDown 1s 0.5s ease both;
+    }
+    .divider-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .divider-line.right {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .divider-icon { font-size: 1rem; color: var(--rose); }
+
+    /* ── Message Card ── */
+    .message-card {
+      position: relative;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.9);
+      padding: 36px 40px;
+      border-radius: 24px;
+      max-width: 560px;
+      margin: 0 auto 40px;
+      box-shadow:
+        0 8px 32px rgba(201,24,74,0.08),
+        0 2px 8px rgba(0,0,0,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+      animation: fadeSlideDown 1s 0.6s ease both;
+    }
+    .message-card::before {
+      content: '"';
+      position: absolute;
+      top: -12px; left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--rose);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .message-card p {
+      font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text);
+      font-style: italic;
+    }
+    .message-card .assinatura {
+      margin-top: 18px;
+      font-family: 'Sacramento', cursive;
+      font-size: 1.8rem;
+      color: var(--rose);
+      text-align: right;
+      font-style: normal;
+    }
+
+    /* ── Controls Row ── */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadeSlideDown 1s 0.7s ease both;
+    }
+
+    /* ── Music Button ── */
+    #btn-musica {
+      position: relative;
+      background: linear-gradient(135deg, var(--rose), #ff4d6d);
+      color: white;
+      border: none;
+      padding: 16px 38px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border-radius: 50px;
+      cursor: none;
+      box-shadow:
+        0 8px 24px rgba(201,24,74,0.35),
+        0 2px 8px rgba(201,24,74,0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    #btn-musica::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+      border-radius: 50px;
+    }
+    #btn-musica:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(201,24,74,0.4);
+    }
+    #btn-musica:active { transform: scale(0.97); }
+    #btn-musica.playing {
+      background: linear-gradient(135deg, var(--deep), var(--rose));
+      animation: pulse-btn 2s infinite;
+    }
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 8px 24px rgba(201,24,74,0.35); }
+      50%       { box-shadow: 0 8px 40px rgba(201,24,74,0.6);  }
+    }
+
+    /* ── Sound Waves ── */
+    .sound-wave {
+      display: none;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      margin-left: 8px;
+    }
+    .sound-wave.active { display: inline-flex; }
+    .sound-wave span {
+      display: block; width: 3px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 2px;
+      animation: wave-bar 0.8s ease-in-out infinite;
+    }
+    .sound-wave span:nth-child(1){ height: 6px;  animation-delay: 0s; }
+    .sound-wave span:nth-child(2){ height: 14px; animation-delay: 0.1s; }
+    .sound-wave span:nth-child(3){ height: 10px; animation-delay: 0.2s; }
+    .sound-wave span:nth-child(4){ height: 16px; animation-delay: 0.15s;}
+    .sound-wave span:nth-child(5){ height: 8px;  animation-delay: 0.05s;}
+    @keyframes wave-bar {
+      0%,100% { transform: scaleY(1); }
+      50%      { transform: scaleY(0.35); }
+    }
+
+    /* ── Love Counter ── */
+    #contador {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--deep);
+      border: 1px solid rgba(201,24,74,0.12);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+    }
+    #contador .heart-icon { animation: heartbeat 1.4s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.25); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.15); }
+      70%       { transform: scale(1); }
+    }
+
+    /* ── Gallery Section ── */
+    .gallery-section {
+      position: relative;
+      z-index: 1;
+      padding: 60px 20px 80px;
+      background:
+        linear-gradient(180deg, var(--cream) 0%, #fff0f3 40%, var(--cream) 100%);
+    }
+    .gallery-section::before {
+      content: '';
+      display: block;
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin-bottom: 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--deep);
+      font-style: italic;
+    }
+
+    /* ── Photo Grid ── */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      max-width: 900px;
+      margin: 0 auto;
+      gap: 20px;
+    }
+
+    .moldura {
+      position: relative;
+      aspect-ratio: 3/4;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fce4ec, #ffd6e0);
+      box-shadow:
+        0 20px 40px rgba(201,24,74,0.12),
+        0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.4s cubic-bezier(.23,1,.32,1), box-shadow 0.4s ease;
+    }
+    .moldura:nth-child(2) { margin-top: 30px; }
+    .moldura:hover {
+      transform: translateY(-8px) rotate(-0.5deg);
+      box-shadow:
+        0 32px 56px rgba(201,24,74,0.18),
+        0 8px 20px rgba(0,0,0,0.08);
+    }
+    .moldura::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(123,45,62,0.3) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .moldura img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(.23,1,.32,1);
+    }
+    .moldura:hover img { transform: scale(1.04); }
+
+    /* ── Photo Caption ── */
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 16px 16px;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      font-family: 'Sacramento', cursive;
+      font-size: 1.4rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.4s ease;
+    }
+    .moldura:hover .photo-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 20px 50px;
+      background: var(--cream);
+    }
+    .footer-hearts {
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      animation: float-footer 3s ease-in-out infinite;
+    }
+    @keyframes float-footer {
+      0%,100%{ transform: translateY(0); }
+      50%    { transform: translateY(-6px); }
+    }
+    .footer-text {
+      font-family: 'Sacramento', cursive;
+      font-size: 1.6rem;
+      color: var(--rose);
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+
+    /* ── Floating Hearts ── */
+    .heart-float {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9990;
+      font-size: 28px;
+      animation: subir 2.2s cubic-bezier(.23,1,.32,1) forwards;
+      user-select: none;
+    }
+    @keyframes subir {
+      0%   { transform: translate(-50%,-50%) scale(0.5) rotate(-10deg); opacity: 1; }
+      30%  { transform: translate(calc(-50% + 15px), calc(-50% - 80px)) scale(1.2) rotate(5deg); opacity: 1; }
+      100% { transform: translate(calc(-50% - 10px), calc(-50% - 320px)) scale(0.3) rotate(-5deg); opacity: 0; }
+    }
+
+    /* ── Entrance Animations ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .galeria { grid-template-columns: 1fr; max-width: 300px; }
+      .moldura:nth-child(2) { margin-top: 0; }
+      .message-card { padding: 24px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-trail"></div>
+
+  <!-- Particle canvas -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="ribbon"></div>
+
+    <div class="date-badge">8 de Março · Dia Internacional das Mulheres</div>
+
+    <div class="emoji-cluster">💐 🌹 🌷</div>
+
+    <p class="title-sub">Uma celebração especial para</p>
+    <h1 class="main-title">Feliz Dia das Mulheres</h1>
+    <div class="name-script">Sarah Esthephanny</div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <span class="divider-icon">❤️</span>
+      <div class="divider-line right"></div>
+    </div>
+
+    <div class="message-card">
+      <p>
+        Vida, eu te amo meu amor! Hoje celebro a mulher incrível que você é.
+        Minha parceira, meu girassol e o grande amor da minha vida.
+        Que este dia seja tão lindo quanto você faz os meus serem.
+      </p>
+      <div class="assinatura">Com todo meu amor ✨</div>
+    </div>
+
+    <div class="controls">
+      <button id="btn-musica" onclick="tocarMusica()">
+        🎵 Toque para a música tocar ❤️
+        <span class="sound-wave" id="wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <div id="contador">
+        <span class="heart-icon">❤️</span>
+        <span id="contador-texto">Calculando nosso amor...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery-section">
+    <div class="section-header">
+      <p class="section-label">Nossas memórias</p>
+      <h2 class="section-title">Momentos que guardarei para sempre</h2>
+    </div>
+
+    <div class="galeria">
+      <div class="moldura">
+        <img src="imagens/1.jpg" alt="Foto 1" onerror="this.parentNode.style.background='linear-gradient(135deg,#fce4ec,#ffb3c6)'"/>
+        <div class="photo-caption">Você é minha preferida 🌸</div>
+      </div>
+      <div class="moldura">
+        <img src="imagens/2.jpg" alt="Foto 2" onerror="this.parentNode.style.background='linear-gradient(135deg,#ffd6e0,#ffafcc)'"/>
+        <div class="photo-caption">Juntos para sempre 💕</div>
+      </div>
+      <div class="moldura">
+        <img src="imagens/3.jpg" alt="Foto 3" onerror="this.parentNode.style.background='linear-gradient(135deg,#ffb3c6,#fce4ec)'"/>
+        <div class="photo-caption">Meu girassol 🌻</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-hearts">🌹 ❤️ 🌹</div>
+    <p class="footer-text">Feliz Dia das Mulheres, meu amor</p>
+  </footer>
+
+  <!-- AUDIO -->
+  <audio id="musica" loop>
+    <source src="audio/musica.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script>
+    // ── Custom Cursor ──
+    const cursor = document.getElementById('cursor');
+    const trail  = document.getElementById('cursor-trail');
+    let mx = -100, my = -100;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top  = my + 'px';
+      setTimeout(() => {
+        trail.style.left = mx + 'px';
+        trail.style.top  = my + 'px';
+      }, 80);
+    });
+
+    // ── Particle System ──
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width  = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() { this.reset(true); }
+      reset(init = false) {
+        this.x     = Math.random() * canvas.width;
+        this.y     = init ? Math.random() * canvas.height : canvas.height + 20;
+        this.size  = Math.random() * 12 + 6;
+        this.speedY = -(Math.random() * 0.5 + 0.2);
+        this.speedX = (Math.random() - 0.5) * 0.4;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.emoji   = ['🌸','🌺','💗','✨','🌷','💕'][Math.floor(Math.random()*6)];
+        this.rot     = Math.random() * 360;
+        this.rotSpeed = (Math.random() - 0.5) * 0.8;
+      }
+      update() {
+        this.y   += this.speedY;
+        this.x   += this.speedX;
+        this.rot += this.rotSpeed;
+        if (this.y < -30) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.opacity;
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rot * Math.PI / 180);
+        ctx.font = `${this.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.emoji, 0, 0);
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 28; i++) particles.push(new Particle());
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ── Love Counter ──
+    const inicio = new Date(2018, 10, 29);
+    function atualizar() {
+      const agora = new Date();
+      const diff  = agora - inicio;
+      const dias  = Math.floor(diff / 86400000);
+      const anos  = Math.floor(dias / 365.25);
+      const resto = Math.floor(dias % 365.25);
+      const horas = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      document.getElementById('contador-texto').textContent =
+        `${anos} anos, ${resto} dias, ${horas}h e ${mins}min juntos`;
+    }
+    setInterval(atualizar, 1000);
+    atualizar();
+
+    // ── Music ──
+    let tocando = false;
+    function tocarMusica() {
+      const m   = document.getElementById('musica');
+      const btn = document.getElementById('btn-musica');
+      const wv  = document.getElementById('wave');
+
+      if (!tocando) {
+        m.play().then(() => {
+          tocando = true;
+          btn.classList.add('playing');
+          btn.innerHTML = '🎶 Tocando nossa música ✨ <span class="sound-wave active" id="wave"><span></span><span></span><span></span><span></span><span></span></span>';
+        }).catch(() => {
+          alert('Coloque o arquivo na pasta audio/ com o nome musica.mp3');
+        });
+      } else {
+        m.pause();
+        tocando = false;
+        btn.classList.remove('playing');
+        btn.innerHTML = '🎵 Toque para a música tocar ❤️';
+      }
+    }
+
+    // ── Floating Hearts on Click ──
+    const emojis = ['❤️','💕','💗','💖','🌹','🌸','💝'];
+    document.addEventListener('click', e => {
+      if (e.target.id === 'btn-musica' || e.target.closest('#btn-musica')) return;
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'heart-float';
+          h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          h.style.left = (e.clientX + (Math.random()-0.5)*40) + 'px';
+          h.style.top  = e.clientY + 'px';
+          h.style.fontSize = (Math.random()*18+16) + 'px';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 2400);
+        }, i * 80);
+      }
+    });
+  </script>
+</body>
+</html>
